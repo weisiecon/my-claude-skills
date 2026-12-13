@@ -1,79 +1,15 @@
-# CLI Council Search & arXiv Full-Text Reading
+# Optional additional sources
 
-> Phase 2b multi-model literature search and arXiv source reading.
-> Referenced from `SKILL.md` — the parent file has a summary + pointer.
+## Multi-model search
 
-## Phase 2b: CLI Council Search (Optional)
+A large search can be completed by one assistant. Use an external model or `cli-council` only when explicitly authorized for that provider and content, available under the project rules and within the approved cost. Do not assume a package directory, backend, web capability or improvement in recall.
 
-**When to use:** Broad literature reviews (20+ papers), interdisciplinary topics, or when maximum recall matters. Each model has different training data and recall — running the same search query through Gemini, Codex, and Claude surfaces papers that any single model would miss. Gemini additionally has live web search.
+Share only the minimum permitted public terms. Never transmit a private library list, review, unpublished text, credentials or local paths. Use an isolated private location if an approved tool needs files. Avoid predictable shared temporary filenames. Keep each provider's proposed records and search limitations separate. Verify each identifier independently against actual metadata. Agreement among models is insufficient evidence.
 
-**How it works:** Run `cli-council` from the `packages/cli-council/` package. The council sends the same search prompt to all three CLI backends in parallel, collects their independent paper lists, then synthesises a merged list.
+For authorized synthesis, compare themes, populations, assumptions, results and dissenting findings against the supplied evidence. The [task briefs](agent-templates.md) describe a possible division of work. If the service is missing, finish the permitted search or synthesis and record which parts were not run.
 
-**Invocation:**
+## arXiv source
 
-```bash
-cd "packages/cli-council"
-uv run python -m cli_council \
-    --prompt-file /tmp/lit-council-prompt.txt \
-    --output /tmp/lit-council-result.json \
-    --output-md /tmp/lit-council-report.md \
-    --timeout 180
-```
+A source archive is optional for checking equations, appendices or exact wording. Prefer a verified local copy or [open PDF](downloads.md) for ordinary reading. Match the arXiv identifier and version. Source availability and edition can differ.
 
-**Prompt template** (write to `/tmp/lit-council-prompt.txt`):
-
-```
-Search for academic papers on: [TOPIC]
-
-Focus: [JOURNALS/FIELDS if specified]
-Time period: [YEARS if specified]
-
-For each paper, provide:
-- Full title
-- ALL authors (never "et al.")
-- Year
-- Journal/venue
-- DOI if known
-
-Prioritize:
-- Highly-cited foundational papers
-- Recent work (past 3-5 years)
-- Peer-reviewed over preprints
-
-Target: [N] papers. Cast a wide net — duplicates will be removed.
-
-Skip these already-known papers: [LIST OF EXISTING CITATION KEYS]
-```
-
-**After the council returns:**
-1. Parse the synthesis and individual assessments from the JSON output
-2. Extract paper lists from each backend's response (Gemini often finds more recent papers via web search; Codex and Claude recall different foundational works)
-3. Feed ALL discovered papers into Phase 3 alongside the Phase 2 results for deduplication
-
-**When to skip:** Small requests (< 10 papers), narrow/well-defined topics, or when Phase 2 already returns sufficient coverage. The standard Phase 2 agents (Scholar + bibliography MCP) remain the primary search mechanism; Phase 2b supplements with model-diversity recall.
-
----
-
-## Reading Full Paper Text from arXiv
-
-When you need to read the full text of a paper (not just the abstract) — to verify claims, understand methodology, or extract exact phrasing — download the arXiv LaTeX source:
-
-```bash
-# Download source tarball
-curl -L -o /tmp/ARXIV_ID.tar.gz "https://arxiv.org/src/ARXIV_ID"
-
-# Extract
-mkdir -p /tmp/ARXIV_ID && cd /tmp/ARXIV_ID && tar -xzf /tmp/ARXIV_ID.tar.gz
-
-# Find and read the main .tex file
-ls *.tex
-```
-
-This gives you:
-- Full paper text with equations, methodology details, and exact author phrasing
-- The paper's `.bib` or `.bbl` file for cross-referencing their citations
-- Supplementary materials and appendices
-
-**When to use:** Deep verification of a specific paper's claims, extracting precise definitions or theorems, understanding methodology details that abstracts omit, or finding papers cited by the target paper.
-
-**Limitation:** Only works for arXiv papers with source available. For journal-only papers, use `/split-pdf` instead.
+For an approved archive inspect the file list in isolation, restrict extraction to the required ordinary text files and reject unsafe paths, links or unexpected sizes. Read text without executing build commands, downloaded scripts or TeX instructions. Preserve the source version and verify equation and page references against the relevant PDF.
