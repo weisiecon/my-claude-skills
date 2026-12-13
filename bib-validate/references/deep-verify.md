@@ -1,71 +1,34 @@
-# Deep Verification Mode
+# Deep verification and large bibliographies
 
-> Triggered by: `--deep-verify` flag, or when the .bib has 40+ entries, or when the user says "deep verify" / "verify all references".
+Use batches for `--deep-verify`, requests for comprehensive checks or large sets (normally 40 or more entries). A large local scan stays local. An ordinary verification request does not authorize external review, additional spending or persistent output.
 
-This mode spawns parallel sub-agents that each verify a batch of entries and write structured results to disk -- bypassing context window limits entirely.
+Group by manuscript and bibliography scope. Keep every input entry, including repeated and malformed keys, traceable to its file and line. Preserve duplicate records as distinct rows. Check [identity](openalex-verification.md) and [versions](preprint-check.md) to the authorized extent.
 
-## Architecture
+A single session can finish the check. If parallel work is explicitly authorized and available, assign disjoint batches and reconcile records centrally. Five entries per batch and at most five concurrent batches are the previous defaults. Adjust for tool limits and task size. Do not send private inputs to another model.
 
-```
-You (orchestrator)
-+-- Read .bib file, extract all entries
-+-- Create verification_results/ directory in project root
-+-- Batch entries into groups of 5
-+-- Spawn parallel agents (max 5 concurrent), each:
-|   +-- For each entry in batch:
-|   |   +-- Verify DOI resolves (via bibliography MCP scholarly_verify_dois)
-|   |   +-- Check title matches DOI metadata
-|   |   +-- Check author consistency
-|   |   +-- Check year correctness
-|   |   +-- Check for published version if preprint
-|   +-- Write results to verification_results/batch_N.json
-+-- Wait for all agents to complete
-+-- Read all batch JSON files
-+-- Merge into verification_results/full_report.json
-+-- Generate markdown summary highlighting entries needing attention
-```
+## Optional saved results
 
-## Batch JSON Format
+When the user requests files and the project permits them, preserve the existing `verification_results/batch_N.json`, `full_report.json` and `summary.md` layout. Use a fresh, private, versioned run location. Reassemble only the current run's expected batches. Never glob prior runs, overwrite earlier reports or clean up user files automatically.
 
-Each agent writes a file `verification_results/batch_N.json`:
+The existing JSON array uses null for unknown comparisons. Add source locations and evidence to each row. For example, a skipped network check could produce
 
 ```json
 [
   {
-    "cite_key": "Author2020-ab",
-    "doi_valid": true,
-    "title_match": true,
-    "author_match": true,
-    "year_correct": true,
-    "preprint_status": "published_version_exists",
-    "published_doi": "10.1234/...",
-    "issues": [],
-    "suggested_fixes": {}
+    "cite_key": "Example2021",
+    "file": "references.bib",
+    "line": 5,
+    "doi_valid": null,
+    "title_match": null,
+    "author_match": null,
+    "year_correct": null,
+    "preprint_status": "unchecked",
+    "published_doi": null,
+    "issues": ["Online identity check outside scope"],
+    "suggested_fixes": {},
+    "evidence": []
   }
 ]
 ```
 
-## Agent Prompt Template
-
-Each sub-agent receives:
-- The batch of .bib entries (raw text)
-- The batch number
-- The output path: `verification_results/batch_N.json`
-- Instructions to use bibliography MCP tools for verification
-- Instruction to write results to disk only -- never return large payloads
-
-## Assembly & Report
-
-After all agents complete:
-1. Read all `verification_results/batch_*.json` files
-2. Merge into `verification_results/full_report.json`
-3. Generate `verification_results/summary.md` with:
-   - Total entries verified
-   - Entries with issues (grouped by issue type)
-   - Suggested fixes
-   - Entries needing manual attention
-4. Print the summary to the user
-
-## Cleanup
-
-After the report is delivered, offer to delete `verification_results/` or keep it for reference.
+Treat DOI resolution and metadata agreement separately. Reconcile input row counts with checked, conflicting, ambiguous and unexamined rows. Report missing batches, retries and unavailable services. Missing output means partial coverage.

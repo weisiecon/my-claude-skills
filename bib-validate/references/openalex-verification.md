@@ -1,45 +1,18 @@
-# Metadata Verification
+# Verify bibliographic identity
 
-> Reference file for `/bib-validate`. Use when missing entries or suspicious metadata are found.
+Use existing PDFs, library exports and approved local metadata first. Record source, version and access date. A resolvable identifier, an identical title and a verified match are different findings.
 
-## Preferred: Biblio MCP Tools
+1. Normalize the DOI prefix and surrounding space for comparison. Preserve the original field and meaningful suffix punctuation. Distinguish malformed, unresolved, missing and conflicting identifiers.
+2. Compare DOI, full title, first author or organization, year, venue and version with the cited record. Check accents, Chinese script, subtitle, translation and surname order before calling a conflict. Compare online-first and print dates. A different year or venue can indicate a working paper.
+3. Verify the source underlying each returned abstract or record. Keep conflicting or incomplete matches separate until resolved. An HTTP success, a similarity score or several providers sharing one upstream record cannot establish identity alone.
+4. Report matched records, clear conflicts, leads needing review and unavailable evidence separately. Keep the original key even when the metadata needs correction.
 
-**Always prefer MCP tools over the Python client** — they're faster, require no boilerplate, and query multiple sources.
+## If external checks are authorized
 
-| Tool | Use for |
-|------|---------|
-| `scholarly_verify_dois` | Batch-verify DOIs across OpenAlex + Scopus + WoS (up to 50 per call) |
-| `scholarly_search` | Find a paper by title across all sources — useful when a cited key is missing |
-| `openalex_lookup_doi` | Look up full metadata for a single DOI |
-| `scholarly_similar_works` | Find related papers when a title search doesn't match exactly |
+Use the available authorized route for the requested check. Send only the minimum permitted bibliographic fields. Never send a confidential passage, review text, manuscript or private corpus. Do not inspect credentials, enable connectors, install tools, pay for access or write to a library.
 
-## Fallback: Python Client
+- A bibliography connector may expose `scholarly_verify_dois`, `scholarly_search` or `openalex_lookup_doi`. Respect the connector's documented limits, with at most 50 DOIs per request where supported. Preserve its source statuses alongside your own field comparison. A single hit merits review. Missing results, blocked access, 429 and timeouts are inconclusive.
+- An authorized Crossref, OpenAlex or publisher record can supply the same fields. If available, the adjacent `lit-review-verify` skill's [retrieval guide](../../lit-review-verify/references/retrieval.md) describes its optional helper and local metadata mode. If the companion skill is absent, continue with the material available.
+- For a requested Zotero comparison, use an available read-only library lookup such as `search_library`. Verify the exact `citationKey`. Report present in both, local only, library only or absent from both. If access fails, report unknown. Keep any import, rename or sync as a separate action requiring authorization.
 
-**Python:** Always use `uv run python`. Never bare `python`, `python3`, `pip`, or `pip3`.
-
-Use the Python client only for workflows not exposed via MCP (citation networks, institution analysis):
-
-```bash
-uv run python -c "
-import sys
-sys.path.insert(0, '.scripts/openalex')
-from openalex_client import OpenAlexClient
-
-client = OpenAlexClient(email='user@example.edu')
-
-# Look up a specific DOI
-result = client.get_entity('works', 'doi:10.1016/j.ejor.2024.01.001')
-
-# Search by title to find the correct entry
-results = client.search_works(search='decision making under uncertainty', per_page=5)
-"
-```
-
-## When to use:
-
-- A cited key is missing and you want to confirm whether the paper exists
-- Year or author formatting looks suspicious and you want to cross-check
-- The user asks to enrich `.bib` entries with verified metadata
-- Batch DOI verification (use `scholarly_verify_dois` first)
-
-Do NOT use this by default — only when the report flags issues worth verifying.
+A negative search applies only to the sources actually checked. A local audit remains useful if all connectors are unavailable.

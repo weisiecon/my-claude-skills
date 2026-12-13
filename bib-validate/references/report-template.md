@@ -1,62 +1,28 @@
-# Bibliography Validation Report Template
+# Bibliography validation report
 
-> Reference file for `/bib-validate`. Use this format for all validation reports.
+Use the user's language and retain project headings where required. For a short reply lead with the problems that matter.
 
-```markdown
-# Bibliography Validation Report
+## Scope and summary
 
-**Project:** [path]
-**Date:** YYYY-MM-DD
-**Files scanned:** [list of .tex files]
-**Bibliography type:** External .bib / Embedded / Both
-**Bibliography:** [filename] ([N] entries) | Embedded ([N] \bibitem entries) | Both ([N] .bib + [N] \bibitem)
-**Citations found:** [N] unique keys across [N] citation commands
+Record date, manuscript version, included files, external or embedded sources, exclusions, number of citation commands, distinct cited keys, entry rows and distinct entry keys. Include counts by check. Use "unchecked" for missing coverage and "not applicable" for irrelevant checks. Zero means actually checked.
 
-## Summary
+| Check | Scope checked | Findings | Remaining gaps |
+|---|---|---|---|
+| Local key and duplicate checks | | | |
+| Required fields and formatting | | | |
+| DOI and publication versions | | | |
+| Library comparison, if requested | | | |
 
-| Check | Count |
-|-------|-------|
-| Missing entries (Critical) | 0 |
-| Possible typos (Warning) | 0 |
-| Unused entries (Warning) | 0 |
-| Missing required fields (Warning) | 0 |
-| DOI mismatches (Warning) | 0 |
-| Stale preprints (Warning) | 0 |
-| Year issues (Info) | 0 |
+## Quality score
 
-## Critical: Missing Entries
+For a full report preserve the project's [scoring framework](../../shared/quality-scoring.md) when present. Keep its score block and deduction details after the summary. A missing cited key is critical (15–25), a confirmed DOI conflict, stale version or truncated author list is typically major (5–14), and optional fields, dates or unused entries are minor (1–4). Check the context before assigning severity. Count a root cause once. Bound any score to the checks completed. If the rubric or required evidence is unavailable, mark the affected assessment incomplete. No score establishes submission readiness.
 
-| Cited Key | File | Line | Suggested Match |
-|-----------|------|------|-----------------|
-| `smith2020` | main.tex | 42 | `smith2021` (edit dist: 1) |
+## Findings
 
-## Warning: Possible Typos
+| Priority | Key | File and line | Evidence | Suggested action |
+|---|---|---|---|---|
+| Critical | | | Missing or conflicting definitions | |
+| Warning | | | Typos, unused candidates, missing fields, DOI or version issues | |
+| Info | | | Formatting, year or source notes | |
 
-[Keys with close fuzzy matches]
-
-## Warning: Unused Entries
-
-[Keys in bibliography not cited anywhere — listed for review]
-
-## Warning: Missing Required Fields
-
-*External .bib only — skipped for embedded bibliographies.*
-
-| Key | Type | Missing Fields |
-|-----|------|---------------|
-| `jones2019` | article | journal |
-
-## Warning: Stale Preprints
-
-| Key | Current Source | Published In | Year | DOI |
-|-----|---------------|--------------|------|-----|
-| `smith2020arxiv` | arXiv:2020.12345 | *J. of ML Research* | 2022 | 10.xxxx/yyyy |
-
-## Info: Year Issues
-
-[Entries with suspicious years]
-
-## Limitations
-
-*If embedded:* Embedded bibliographies (`\bibitem`) lack structured metadata (author, year, journal as separate fields). Only cross-reference checks were performed. Quality checks (required fields, year reasonableness, author formatting) require an external `.bib` file.
-```
+Include separate Zotero and publication-version results if examined. For conflicts show both records and their provenance. Distinguish likely typos from confirmed corrections. State the limitations of embedded entries, uncertain TeX expansion and inaccessible sources. Summarize the implications and any validation still needed. Keep original files and keys unchanged.

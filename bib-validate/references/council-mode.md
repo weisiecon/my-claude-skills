@@ -1,34 +1,8 @@
-# Council Mode for Bibliography Validation
+# Optional independent review
 
-> For high-stakes submissions, run bibliography validation in council mode. Different models have different knowledge of the academic literature -- one model may know a paper's correct DOI while another catches a metadata mismatch that the first misses.
+Use only when the user explicitly authorizes multi-model review and the reviewers, data scope, cost and project rules allow it. A request for a thorough audit alone calls for [local or deep verification](deep-verify.md).
 
-## When to Trigger
-
-- "Council bib-validate"
-- "Thorough bib check"
-
-## How It Works
-
-1. The main session collects all `\cite{}` keys and `.bib` entries
-2. The prompt is sent to 3 models via `cli-council`
-3. Each model independently cross-references keys, checks for typos, and verifies metadata
-4. Cross-review catches false positives (flagged entries that are actually correct) and surfaces additional issues
-5. Chairman synthesis produces a single `VALIDATION-REPORT.md`
-
-## Invocation (CLI backend -- free)
-
-```bash
-cd packages/cli-council
-uv run python -m cli_council \
-    --prompt-file /tmp/bib-validate-prompt.txt \
-    --context-file /tmp/bib-and-tex-content.txt \
-    --output-md /tmp/bib-validate-council.md \
-    --chairman claude \
-    --timeout 180
-```
-
-See the shared council protocol documentation for the full orchestration protocol.
-
-## Value
-
-Moderate to high -- most valuable in deep verification mode where DOI/metadata accuracy matters. Different models have genuinely different bibliographic knowledge.
+- If approval or an appropriate tool is absent, finish the permitted checks. State that independent review was not performed. A second pass in the same conversation cannot substitute for an independent reviewer.
+- If authorized, use an available approved workflow with only the agreed public or synthetic fields. The earlier council format used three independent assessments, cross-review and an adjudicated `VALIDATION-REPORT.md`. Preserve that format when requested and feasible. Do not assume a particular CLI exists, is free, or may receive the manuscript.
+- Resolve disagreements using the actual bibliography, version and source evidence. A model vote is insufficient evidence for a DOI, author or publication. Keep unresolved conflicts visible.
+- Preserve the original reports and the final decision trail in the permitted scope. No publication, push, automatic upload or library write is part of the validation.
