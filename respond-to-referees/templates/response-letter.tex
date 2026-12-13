@@ -1,179 +1,107 @@
-% Response Letter to Referee Comments
-% Compile with: latexmk -pdf response-letter.tex
-%
-% Two-font design:
-%   - Referee comments: sans-serif (Helvetica), grey background
-%   - Author responses: serif (Times), regular text
-
+% round: REPLACE-ROUND
+% Replace every draft field and adapt the set of comments before delivery.
+% Include only material permitted for every recipient of this document.
+% Save any confidential editor cover in a separate private source.
 \documentclass[11pt]{article}
-
-% ----- Fonts -----
-\usepackage{mathptmx}       % Times for body text (serif)
-\usepackage[scaled=0.92]{helvet}  % Helvetica for sans-serif
-\usepackage[T1]{fontenc}
-
-% ----- Layout -----
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{mathptmx}
+  \usepackage[scaled=0.92]{helvet}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+  \setsansfont[Scale=0.92]{TeX Gyre Heros}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+    \setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+  \fi
+\fi
 \usepackage[margin=1in]{geometry}
 \usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{mdframed}
+\usepackage{needspace}
+\usepackage{enumitem}
+\usepackage{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdfsubject={},pdfkeywords={}}
 \onehalfspacing
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
 
-% ----- Packages -----
-\usepackage[dvipsnames]{xcolor}
-\usepackage{mdframed}
-\usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
-\usepackage{natbib}
-
-% ----- Custom colours -----
-\definecolor{commentbg}{gray}{0.93}
-\definecolor{commentborder}{gray}{0.75}
-
-% ----- Referee comment environment -----
-% Sans-serif text on grey background
+\definecolor{commentbg}{gray}{0.94}
+\definecolor{commentborder}{gray}{0.74}
 \newenvironment{refcomment}{%
-  \begin{mdframed}[
-    backgroundcolor=commentbg,
-    linecolor=commentborder,
-    linewidth=0.5pt,
-    innertopmargin=8pt,
-    innerbottommargin=8pt,
-    innerleftmargin=10pt,
-    innerrightmargin=10pt,
-    skipabove=10pt,
-    skipbelow=6pt
-  ]%
-  \sffamily\small%
-}{%
-  \end{mdframed}%
-}
+  \begin{mdframed}[backgroundcolor=commentbg,linecolor=commentborder,
+    linewidth=0.5pt,innertopmargin=6pt,innerbottommargin=6pt,
+    innerleftmargin=10pt,innerrightmargin=10pt,skipabove=4pt,skipbelow=4pt]%
+  \sffamily\small\raggedright\ignorespaces
+}{\end{mdframed}}
+\newcommand{\draftfield}[1]{\textit{[#1]}}
+\newcommand{\commentheading}[1]{\Needspace{6\baselineskip}\subsection*{Comment #1}}
 
-% ----- Response environment -----
-% Serif text, normal formatting
 \newenvironment{response}{%
-  \par\noindent\textbf{Response:}\quad\ignorespaces%
-}{%
-  \par\vspace{6pt}%
-}
-
-% ----- Manuscript reference command -----
+  \par\noindent\textbf{Response}\par\nobreak\ignorespaces
+}{\par\vspace{4pt}}
 \newcommand{\manuscriptref}[2]{%
-  \par\noindent\textit{See Section~#1, page~#2 of the revised manuscript.}%
-}
-
-% ----- Reviewer section command -----
+  \par\noindent\textit{See Section~#1, page~#2 of the revised manuscript.}\par}
+\newcommand{\revisionlocation}[1]{\par\noindent\textit{#1}\par}
+\newcommand{\editorsection}{\clearpage\section*{Response to the Editor}}
 \newcommand{\reviewersection}[1]{%
-  \clearpage%
-  \section*{Response to Reviewer #1}%
-  \addcontentsline{toc}{section}{Response to Reviewer #1}%
-}
+  \clearpage\section*{Response to Reviewer #1}%
+  \addcontentsline{toc}{section}{Response to Reviewer #1}}
+\hypersetup{pdftitle={Response to Referee Comments}}
 
-% ----- Comment heading command -----
-\newcommand{\commentheading}[1]{%
-  \subsection*{Comment #1}%
-}
-
-% =================================================================
 \begin{document}
-
-% ----- Title block -----
+% Optional shareable cover. Remove this block when excluded.
 \begin{center}
-  {\Large\bfseries Response to Referee Comments}\\[12pt]
-  {\large PAPER TITLE}\\[6pt]
-  {Author 1, Author 2, Author 3}\\[6pt]
-  {\itshape Journal Name --- Round N}\\[4pt]
-  {\today}
+  {\Large\bfseries Response to Referee Comments\par}
+  {\large \draftfield{Permitted manuscript identifier}\par}
 \end{center}
-
-\vspace{12pt}
 \hrule
-\vspace{18pt}
-
-% =================================================================
-% COVER LETTER TO EDITOR
-% =================================================================
-
+\vspace{10pt}
 \section*{Cover Letter to the Editor}
+Dear Editor,
 
-Dear Professor [Editor Name],
+Thank you for considering our revision. We appreciate the careful reading of the manuscript.
 
-Thank you for the opportunity to revise our manuscript entitled ``[Paper Title]'' (Manuscript No. [Number]).  We are grateful to you and the reviewers for the constructive and detailed comments, which have helped us improve the paper substantially.
-
-Below, we summarise the major changes and then provide point-by-point responses to each reviewer's comments. Reviewer comments are reproduced in shaded boxes; our responses follow in regular text.
-
-\textbf{Summary of major changes:}
-
-\begin{enumerate}[leftmargin=*]
-  \item [Major change 1: brief description and location]
-  \item [Major change 2: brief description and location]
-  \item [Major change 3: brief description and location]
+\textbf{Summary of major changes}
+\begin{enumerate}[leftmargin=*,itemsep=4pt]
+  \item \draftfield{Verified change and location}
+  \item \draftfield{Second verified change and location, if applicable}
 \end{enumerate}
 
-We hope the revised manuscript addresses all concerns satisfactorily. We look forward to your decision.
+\draftfield{Brief overview of the replies and any remaining issues}
 
-\vspace{12pt}
-\noindent Sincerely,
+Sincerely,
 
-\noindent{[Corresponding Author Name]}
+The authors
+% End of cover.
 
-% =================================================================
-% RESPONSES TO REVIEWER 1
-% =================================================================
+% Use this section only for editor instructions cleared for this audience.
+\editorsection
+\commentheading{E-C1}
+\begin{refcomment}
+\draftfield{Exact editor wording}
+\end{refcomment}
+\begin{response}
+\draftfield{Answer and evidence}
+\end{response}
+\revisionlocation{\draftfield{Verified revision location if applicable}}
 
 \reviewersection{1}
-
-We thank Reviewer 1 for the careful reading and constructive suggestions.
-
-% --- Comment R1-C1 ---
 \commentheading{R1-C1}
-
 \begin{refcomment}
-[Paste or paraphrase the reviewer's comment here, verbatim.]
+\draftfield{Exact referee wording}
 \end{refcomment}
-
 \begin{response}
-[Your response here. Reference specific manuscript locations.]
+\draftfield{Point-specific reply and supporting evidence}
 \end{response}
+\manuscriptref{\draftfield{Section}}{\draftfield{Page}}
 
-\manuscriptref{3.2}{7}
-
-% --- Comment R1-C2 ---
-\commentheading{R1-C2}
-
-\begin{refcomment}
-[Reviewer's comment.]
-\end{refcomment}
-
-\begin{response}
-[Your response.]
-\end{response}
-
-% =================================================================
-% RESPONSES TO REVIEWER 2
-% =================================================================
-
-\reviewersection{2}
-
-We appreciate the thorough and insightful comments from Reviewer 2.
-
-% --- Comment R2-C1 ---
-\commentheading{R2-C1}
-
-\begin{refcomment}
-[Reviewer's comment.]
-\end{refcomment}
-
-\begin{response}
-[Your response.]
-\end{response}
-
-% =================================================================
-% BIBLIOGRAPHY (if new references are cited in responses)
-% =================================================================
-
-% Uncomment if you cite new references in the response letter:
-% \bibliographystyle{apalike}
-% \bibliography{references}
-
+% Repeat the block for each point and the section for each reviewer.
+% Keep the journal bibliography style when verified references are cited.
 \end{document}

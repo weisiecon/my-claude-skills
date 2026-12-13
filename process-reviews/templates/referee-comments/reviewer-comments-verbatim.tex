@@ -1,0 +1,80 @@
+% round: REPLACE-ROUND
+% Private working copy. Replace draft fields, labels and IDs for the actual round.
+% Use literal escaped text. Keep editorial material within its permitted audience.
+\documentclass[11pt]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{mathptmx}
+  \usepackage[scaled=0.92]{helvet}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+  \setsansfont[Scale=0.92]{TeX Gyre Heros}
+  \ifXeTeX
+    \usepackage{xeCJK}
+    \setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+    \setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+  \fi
+\fi
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{mdframed}
+\usepackage{needspace}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={},pdfsubject={},pdfkeywords={}}
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+
+\definecolor{commentbg}{gray}{0.94}
+\definecolor{commentborder}{gray}{0.74}
+\newenvironment{refcomment}{%
+  \begin{mdframed}[backgroundcolor=commentbg,linecolor=commentborder,
+    linewidth=0.5pt,innertopmargin=6pt,innerbottommargin=6pt,
+    innerleftmargin=10pt,innerrightmargin=10pt,skipabove=4pt,skipbelow=4pt]%
+  \sffamily\small\raggedright\ignorespaces
+}{\end{mdframed}}
+\newcommand{\draftfield}[1]{\textit{[#1]}}
+\newcommand{\commentheading}[1]{\Needspace{6\baselineskip}\subsection*{Comment #1}}
+
+\newenvironment{genbox}{\begin{refcomment}}{\end{refcomment}}
+\newcommand{\editorsection}{\section*{Editor}}
+\newcommand{\reviewersection}[1]{\section*{Reviewer #1}}
+\newcommand{\sourceposition}[1]{\par{\small\itshape #1\par}}
+\hypersetup{pdftitle={Review correspondence}}
+
+\begin{document}
+\begin{center}
+  {\Large\bfseries Review correspondence\par}
+  {\small\textsc{Private working copy}\par}
+\end{center}
+
+\editorsection
+\draftfield{Decision and number of requirements}
+\commentheading{E-C1}
+\sourceposition{\draftfield{Decision page and original label}}
+\begin{refcomment}
+\draftfield{Exact editor requirement}
+\end{refcomment}
+
+\reviewersection{1}
+\draftfield{Recommendation if stated and number of comments}
+\begin{genbox}
+\draftfield{Exact general assessment}
+\end{genbox}
+
+\commentheading{R1-C1}
+\sourceposition{\draftfield{Report page and original label}}
+\begin{refcomment}
+\draftfield{Exact referee wording}
+\end{refcomment}
+
+% Repeat the section and point structure as needed.
+% Retain the parent paragraph in the protected record when splitting concerns.
+\section*{Derived IDs}
+\draftfield{Original label, parent, child IDs, source and reason for each split. Remove if unused.}
+\end{document}

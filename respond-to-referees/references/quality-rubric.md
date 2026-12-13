@@ -1,58 +1,28 @@
-# Quality Rubric: Respond to Referees
+# Reply audit
 
-> Scoring rubric for `/respond-to-referees`. Uses the shared framework in [`../../shared/quality-scoring.md`](../../shared/quality-scoring.md).
+Start with findings by ID. Reconcile the decision, individual reports, tracker, letter, current manuscript and available outputs. Check every request, including subpoints, acknowledgments and editor conditions. Record which sources were missing. Distinguish an absent reply, an incomplete draft, a checked reply and an unresolved decision. A matching count does not establish completeness.
 
-## Deduction Table
+## Release checks
 
-### Blocker (-100)
+- Compare quoted wording against the original including qualifications and numerical signs. Keep author interpretations and translations separate. Check that answers address the correct requests.
+- Verify each claimed change, analysis, location and citation. Audit magnitudes, identification limits and disagreements using [response patterns](response-patterns.md). Unsupported claims, disclosure of confidential information or unresolved material objections prevent a final-ready conclusion.
+- Check the actual deliverable for private notes, names, hidden metadata, identifying paths, placeholders, accidental commitments, wrong versions and other reviewers' confidential text. Confirm cover requirements and role separation.
+- Compile and inspect TeX when relevant. Read the actual pages and logs. A clean exit can hide clipped text. State what was not checked. Never infer a submission from a clean audit.
 
-| Issue | Deduction | Notes |
-|-------|-----------|-------|
-| Missing response to one or more reviewer comments | -100 | Violates Golden Rule 1 (answer completely) |
-| LaTeX does not compile | -100 | Output is unusable |
+## Legacy scoring where requested or required
 
-### Critical (-15 to -25)
+Use [the shared rubric](../../shared/quality-scoring.md) when the project calls for numeric scoring. Retain its Score, Verdict and Deductions block in the private report. Do not place internal ratings in correspondence. Skip inapplicable checks. A score cannot replace evidence, resolve outstanding decisions or authorize external action. If the shared framework is unavailable report the checks and the missing convention.
 
-| Issue | Deduction | Notes |
-|-------|-----------|-------|
-| Dismissive or arrogant tone toward a reviewer | -25 | Violates Golden Rule 2; could offend editor |
-| Disagreement stated without any supporting evidence | -20 | Violates Golden Rule 3 |
-| Fabricated reference (citation that does not exist) | -25 | Academic integrity violation |
-| Response addresses wrong point (mismatch with comment) | -15 | Per instance |
-| Causal language exceeds the identification strategy | -15 | Per instance |
+| Tier | Deduction | Issue |
+|---|---:|---|
+| Blocker | 100 | Missing a required response in a complete letter or failure of a required TeX build |
+| Critical | 25 | Dismissive tone or an invented reference |
+| Critical | 20 | Unsupported disagreement |
+| Critical | 15 | Answer to the wrong point or unjustified causal language |
+| Major | 10 | Missing revision locator, generic reply or omitted required cover |
+| Major | 8 | Copied reply that fails to address distinct concerns |
+| Major | 5 | Unanswered subpoint structure, inconsistent numbering, claims of obviousness, em dash in original English reply prose or a result reported only in the reply |
+| Minor | 3 | Stock phrase repeated three or more times or missing acknowledgment in the cover |
+| Minor | 2 | Disproportionate length, inconsistent formatting, contraction or exclamation in original formal prose |
 
-### Major (-5 to -14)
-
-| Issue | Deduction | Notes |
-|-------|-----------|-------|
-| Missing manuscript reference when a change was made | -10 | Reviewer cannot verify the change |
-| Generic response that could apply to any paper | -10 | Per instance |
-| Same response text reused for multiple different comments | -8 | Per duplicated response |
-| Compound comment not split into sub-points | -5 | Per compound comment |
-| Cover letter omitted when it should be present | -10 | Once |
-| Inconsistent comment numbering (does not match reviewer's) | -5 | Per reviewer affected |
-| Uses "obviously" or "clearly" when addressing reviewer | -5 | Per instance |
-| English prose contains dashes (em, en, or hyphen) | -5 | Per instance |
-| Results introduced only in response letter, not in manuscript | -5 | Per instance |
-
-### Minor (-1 to -4)
-
-| Issue | Deduction | Notes |
-|-------|-----------|-------|
-| Repetitive diplomatic phrasing (same phrase used 3+ times) | -3 | Per repeated phrase |
-| Excessive response length for a minor editorial comment | -2 | Per instance |
-| Minor inconsistency in formatting between reviewer sections | -2 | Per instance |
-| Missing "thank you" in cover letter | -3 | Once |
-| Contraction in formal text (don't, can't, etc.) | -2 | Per instance |
-| Exclamation mark in formal text | -2 | Per instance |
-
-## Category Mapping
-
-| Rubric category | Phase | Golden Rule |
-|----------------|-------|-------------|
-| Completeness | Phase 4 check 1 | Rule 1: Answer completely |
-| Politeness | Phase 4 check 2 | Rule 2: Answer politely |
-| Evidence quality | Phase 4 check 3 | Rule 3: Answer with evidence |
-| Manuscript references | Phase 4 check 3 | Rule 3 extension |
-| Writing conventions | Phase 4 check 4 | User preferences |
-| Format and compilation | Phase 5 | Professional quality |
+Preserve necessary compound hyphens, ranges, minus signs and exact quotations. Report substantive defects regardless of score. Correct identified problems within the approved scope and recheck affected items. Do not run a fixed number of review cycles or claim an independent review without one.

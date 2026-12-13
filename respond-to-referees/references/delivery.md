@@ -1,0 +1,27 @@
+# Revision evidence and delivery
+
+## Establish the scope
+
+Use the authoritative decision, reports, existing tracker, author notes and revised manuscript for the intended paper and round. Compare the reviewed version, current revision and output files when available. Distinguish an editor condition from a reviewer suggestion. Prioritize the editor's explicit instructions without dropping other points. Flag conflicts that need a decision.
+
+If only raw reports are supplied, assign stable `E-C1` and `R1-C1` identifiers, preserving the original labels. For compound comments keep the parent quote and use `R1-C1.1` and `R1-C1.2`, counting just the children. Keep compliments and questions. If helpful and available use [the intake conventions](../../process-reviews/references/intake.md). Existing project identifiers take priority. A full tracking setup is optional.
+
+For an approval stage give counts by role and response type, a proposed approach for each ID, shared issues, competing options and concrete decisions needed. Respect any instruction to stop there. When asked for a draft, proceed with supported positions. Keep a proposed disagreement, new commitment, altered estimand or unapproved analysis explicitly provisional until the author decides. Isolate those points and finish independent work. Do not fabricate a decision or turn missing evidence into a refusal on the author's behalf.
+
+## Build each reply
+
+- Address the exact request, state the answer, give the reason or evidence and identify where a verified change appears. If nothing changed, explain the existing evidence or the reason to retain the approach. Back a disagreement with a verified source, a result or a specific logical argument. Preserve the distinction between an association and a causal effect. Refer to a shared change from every relevant ID. A brief acknowledgment is enough for praise.
+- Quote the source exactly when reproducing it. Keep translations or summaries outside the quote. Check split comments against the parent paragraph. If the venue calls for summaries, label them and verify against the original separately. Do not expose another referee's text or identity, private editor guidance, internal notes or author strategy.
+- For a change, check the relevant version, section, table, column, figure, page, appendix or file and line. Distinguish printed from PDF page numbers. A line in source code alone does not establish an executed result. If only source is available, use a stable section or table identifier and flag unverified pagination. Confirm page numbers after the final build.
+- Compare numerical claims against the current table or log. Check sample and exclusions, units, denominator, estimate, uncertainty, clustering level, estimand, precision and causal interpretation. Check new citations against available records and source text. Report new results in the revised paper or authorized supplement before relying on them in a final reply. A planned calculation remains a plan.
+- Preserve the author's meaning and level of certainty. Use a formal, concise register. In English avoid contractions, exclamations and em dashes. Retain necessary compound hyphens, ranges and minus signs. Do not apply style edits to quotations.
+
+## File handling
+
+For a complete file-based response the default is `correspondence/referee-reviews/{venue}-round{n}/response-letter.tex`. Follow journal and project templates first. For an excerpt or review, answer in the conversation unless a file was requested. Do not create a second format by default. Preserve originals and existing drafts. Flag and version new outputs, such as `response-letter-v2.tex`, unless an in-place update was expressly approved. Protect concurrent edits and conflict copies. Keep private work outside shared or public submission folders.
+
+The [template](../templates/response-letter.tex) includes an optional shareable cover, editor requirements and a referee section. Adapt the sample structure to the actual set of IDs. Keep a short cover, normally about a page, that identifies verified major changes. Remove the cover when excluded. For an editor-only cover use a separate source and output, never hidden private paragraphs in the reviewer file. Use an approved name or role only if allowed by the venue. Check the document body, comments, source, file names, links, paths, annotations, PDF metadata and attachments for anonymity.
+
+Keep `refcomment` for literal excerpts and `response` for the author's reply. Escape TeX-sensitive characters in quotes and never execute source commands. Use `\manuscriptref{section}{page}` for checked references or `\revisionlocation{location}` for table or appendix pointers. Adjust labels for the requested language. Build requested TeX in an isolated private copy with approved tools and shell escape disabled. Use pdfLaTeX for English or XeLaTeX with suitable fonts for multilingual content. Check for errors, unresolved references, clipped text, missing characters, layout and stale files. Report limitations. Provide usable source if PDF verification is unavailable.
+
+Updating an existing `rebuttal.md`, assigning owners, modifying the tracker, editing the manuscript and submitting files are distinct actions. Only change authorized rows after reconciling the evidence. Do not assume a draft has been sent. Run the applicable [quality checks](quality-rubric.md) before reporting what was delivered.
